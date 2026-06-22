@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Beautiful Silvi 💖</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+        .romantic-title {
+            font-family: 'Dancing Script', cursive;
+        }
+        /* Custom floating hearts animation background */
+        .heart-bg {
+            position: absolute;
+            background: rgba(244, 63, 94, 0.4);
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            transform: rotate(-45deg);
+            animation: floatUp 8s linear infinite;
+            bottom: -50px;
+        }
+        .heart-bg::before, .heart-bg::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(244, 63, 94, 0.4);
+        }
+        .heart-bg::before { top: -10px; left: 0; }
+        .heart-bg::after { left: 10px; top: 0; }
+
+        @keyframes floatUp {
+            0% {
+                transform: rotate(-45deg) translateY(0) scale(0.6);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: rotate(-45deg) translateY(-105vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+        /* Page Transitions */
+        .page-step {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+        .page-hidden {
+            display: none !important;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-rose-950 via-purple-950 to-zinc-950 min-h-screen text-gray-100 flex items-center justify-center p-4 relative overflow-hidden">
+
+    <div id="heartsContainer" class="absolute inset-0 pointer-events-none z-0"></div>
+
+    <main class="w-full max-w-lg bg-zinc-900/60 backdrop-blur-xl border border-rose-500/20 rounded-3xl p-6 md:p-10 shadow-2xl shadow-rose-950/50 z-10 text-center relative">
+        
+        <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 bg-gradient-to-tr from-rose-500 to-pink-500 rounded-full flex items-center justify-center shadow-lg shadow-rose-500/30 animate-bounce">
+            <i class="fa-solid fa-heart text-white text-3xl"></i>
+        </div>
+
+        <div id="page1" class="page-step space-y-8 pt-4">
+            <h1 class="text-3xl md:text-4xl font-bold tracking-wide text-rose-300 leading-relaxed">
+                Hey <span class="romantic-title text-pink-400 text-4xl md:text-5xl">Silvi!</span>
+            </h1>
+            <p class="text-base md:text-lg text-rose-100/90 leading-relaxed">
+                This thing is created by your man, he wanted to say something that he always does.
+            </p>
+            <p class="text-xl font-bold text-amber-300">Do you wanna see?</p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                <button onclick="goToPage(2)" class="w-full sm:w-40 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white font-bold py-3.5 px-6 rounded-full shadow-lg shadow-rose-500/20 transform hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                    Yes <i class="fa-solid fa-heart-pulse ml-1 animate-pulse"></i>
+                </button>
+                <button onclick="goToPage(2)" class="w-full sm:w-40 bg-zinc-800 hover:bg-zinc-700 text-gray-300 font-medium py-3.5 px-6 rounded-full border border-zinc-700 transform hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                    No
+                </button>
+            </div>
+        </div>
+
+        <div id="page2" class="page-step page-hidden space-y-8 pt-4 relative min-h-[220px]">
+            <h2 class="text-2xl md:text-3xl font-bold text-rose-300 tracking-wide">
+                How much do you love <span class="romantic-title text-pink-400 text-4xl">Borshon?</span>
+            </h2>
+            
+            <div class="relative w-full h-36 mt-4">
+                <button id="meanBtn" onmouseover="teleportButton('meanBtn')" onclick="teleportButton('meanBtn'); alert('How can you be so mean!');" class="absolute left-0 right-0 mx-auto w-11/12 sm:w-80 bg-zinc-950/40 border border-rose-500/20 hover:border-rose-400 p-4 rounded-2xl text-left flex items-center justify-between transition-all duration-100 cursor-pointer z-20">
+                    <span class="text-lg font-bold text-gray-200">a) 100%</span>
+                    <i class="fa-solid fa-face-sad-tear text-rose-400"></i>
+                </button>
+                
+                <button onclick="selectInfinity()" class="absolute bottom-0 left-0 right-0 mx-auto group w-11/12 sm:w-80 bg-zinc-950/40 border border-rose-500/20 hover:border-pink-400 p-4 rounded-2xl text-left flex items-center justify-between transition-all transform hover:-translate-y-1 hover:shadow-lg hover:shadow-pink-500/5 cursor-pointer z-10">
+                    <span class="text-lg font-bold text-gray-200 group-hover:text-pink-400 transition-colors">b) Infinite amount</span>
+                    <i class="fa-solid fa-infinity text-pink-400 opacity-0 group-hover:opacity-100 transition-opacity animate-pulse"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="page3" class="page-step page-hidden space-y-6 pt-4 relative min-h-[380px]">
+            <p class="text-lg md:text-xl font-medium text-rose-200 leading-relaxed">
+                What is <span class="romantic-title text-pink-400 text-3xl">Borshon's</span> Birth Date?<br>
+                <span class="text-amber-300 text-sm font-bold block mt-1">If you can say that, you will get something. 😊</span>
+            </p>
+
+            <div class="relative w-full max-w-sm mx-auto h-64 mt-4 space-y-3">
+                
+                <button onclick="selectCorrectBirthday()" class="w-full bg-zinc-950/40 border border-rose-500/20 hover:border-emerald-400 p-3.5 rounded-xl text-left flex items-center justify-between transition-all transform hover:-translate-y-0.5 cursor-pointer z-10 relative">
+                    <span class="text-base font-bold text-gray-200">a) 11 Sep</span>
+                    <i class="fa-solid fa-cake-candles text-pink-400"></i>
+                </button>
+                
+                <button id="wrongBtn1" onmouseover="teleportButton('wrongBtn1')" onclick="teleportButton('wrongBtn1')" class="absolute left-0 right-0 w-full bg-zinc-950/40 border border-rose-500/20 p-3.5 rounded-xl text-left flex items-center justify-between transition-all duration-100 cursor-pointer z-20">
+                    <span class="text-base font-bold text-gray-200">b) 17 Sep</span>
+                    <i class="fa-solid fa-ghost text-zinc-600"></i>
+                </button>
+                
+                <button id="wrongBtn2" onmouseover="teleportButton('wrongBtn2')" onclick="teleportButton('wrongBtn2')" class="absolute left-0 right-0 top-14 w-full bg-zinc-950/40 border border-rose-500/20 p-3.5 rounded-xl text-left flex items-center justify-between transition-all duration-100 cursor-pointer z-20">
+                    <span class="text-base font-bold text-gray-200">c) 14 Sep</span>
+                    <i class="fa-solid fa-ghost text-zinc-600"></i>
+                </button>
+                
+                <button id="wrongBtn3" onmouseover="teleportButton('wrongBtn3')" onclick="teleportButton('wrongBtn3')" class="absolute left-0 right-0 top-28 w-full bg-zinc-950/40 border border-rose-500/20 p-3.5 rounded-xl text-left flex items-center justify-between transition-all duration-100 cursor-pointer z-20">
+                    <span class="text-base font-bold text-gray-200">d) 20 April</span>
+                    <i class="fa-solid fa-ghost text-zinc-600"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <div id="finalView" class="page-step page-hidden space-y-6 py-6 flex flex-col items-center justify-center">
+            
+            <div id="toastNotification" class="border rounded-xl px-4 py-2.5 flex items-center gap-2.5 text-xs font-semibold shadow-md animate-bounce">
+                </div>
+
+            <div id="finalEmoji" class="text-6xl md:text-7xl py-2 animate-pulse">
+                🥰
+            </div>
+            
+            <h2 id="finalTitle" class="romantic-title text-4xl md:text-5xl font-black drop-shadow leading-tight px-2">
+                </h2>
+            
+            <p class="text-sm text-rose-200/80 max-w-xs mx-auto">
+                Thank you for being mine, Silvi. My heart belongs completely to you. Forever and always. 💖
+            </p>
+        </div>
+
+    </main>
+
+    <script>
+        // --- FLOATING HEARTS GENERATOR ---
+        function createBackgroundHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartCount = 25;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                
+                const size = Math.floor(Math.random() * 15) + 10;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.animationDelay = `${Math.random() * 6}s`;
+                heart.style.animationDuration = `${Math.random() * 5 + 6}s`;
+                
+                container.appendChild(heart);
+            }
+        }
+
+        // --- NAVIGATION STATE LOGIC CONTROLLER ---
+        function goToPage(stepNumber) {
+            const activePage = document.querySelector('.page-step:not(.page-hidden)');
+            const nextPage = document.getElementById(`page${stepNumber}`);
+            
+            if (activePage && nextPage) {
+                activePage.style.opacity = '0';
+                activePage.style.transform = 'scale(0.95)';
+                
+                setTimeout(() => {
+                    activePage.classList.add('page-hidden');
+                    nextPage.classList.remove('page-hidden');
+                    
+                    setTimeout(() => {
+                        nextPage.style.opacity = '1';
+                        nextPage.style.transform = 'scale(1)';
+                    }, 50);
+                }, 400);
+            }
+        }
+
+        // --- GLOBAL RUNAWAY BUTTON MECHANIC ---
+        function teleportButton(buttonId) {
+            const btn = document.getElementById(buttonId);
+            // Safe random offset constraints
+            const randomX = Math.floor(Math.random() * 160) - 80; 
+            const randomY = Math.floor(Math.random() * 140) - 70; 
+            
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        // --- INFINITY ACTION HANDLER ---
+        function selectInfinity() {
+            playCuteSound(true);
+            alert("Aww, I know you love me infinitely! 🥰");
+            goToPage(3);
+        }
+
+        // --- SUCCESS BIRTHDAY SELECTION SECTOR ---
+        function selectCorrectBirthday() {
+            const toast = document.getElementById('toastNotification');
+            const finalTitle = document.getElementById('finalTitle');
+            const finalEmoji = document.getElementById('finalEmoji');
+
+            playCuteSound(true);
+            
+            // Build the success screen assets instantly
+            toast.className = "bg-emerald-950/80 border border-emerald-500/30 rounded-xl px-4 py-2.5 flex items-center gap-2.5 text-xs font-semibold text-emerald-400 shadow-md animate-bounce";
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-sm text-emerald-400"></i><span>Correct Date Unlocked!</span>`;
+            
+            finalTitle.className = "romantic-title text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-rose-400 to-amber-300 drop-shadow leading-tight px-2";
+            finalTitle.innerText = "Aww love you, take care~Borshon";
+            finalEmoji.innerText = "👑🥰✨";
+
+            goToPage('FinalView');
+        }
+
+        // --- AUDIO ENGINE CONTEXT FEEDBACK ---
+        function playCuteSound(isSuccess) {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.type = 'sine';
+                
+                if (isSuccess) {
+                    oscillator.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+                    oscillator.frequency.setValueAtTime(880, audioCtx.currentTime + 0.1); // A5
+                } else {
+                    oscillator.frequency.setValueAtTime(329.63, audioCtx.currentTime); // E4
+                    oscillator.frequency.setValueAtTime(220, audioCtx.currentTime + 0.15); // A3
+                }
+                
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.35);
+            } catch(e) { }
+        }
+
+        // Initialize background environments
+        window.addEventListener('DOMContentLoaded', () => {
+            createBackgroundHearts();
+            document.getElementById('page1').style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
